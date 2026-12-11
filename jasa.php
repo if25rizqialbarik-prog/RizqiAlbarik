@@ -3,16 +3,15 @@
 namespace Rizqi_Albarik\marketplace;
 
 require_once ('./propertyconstan.php');
+require_once ('./payment.php');
 
 use Rizqi_Albarik\marketplace\produk;
+use Rizqi_Albarik\marketplace\payment;
 
 class jasa {
+
     use produk;
-    public function payment($tipe){
-        return match($tipe) {
-            "virtual"=> "virtual account",
-            "qris"=> "Qris",
-            default => "hanya bisa va dan qris"
-        };
+    public function payment(payment $payment){
+        return $payment->pay();
     }
 }

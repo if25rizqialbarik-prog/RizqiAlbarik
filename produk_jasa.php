@@ -1,9 +1,13 @@
 <?php
 
 //panggil file propertyconstan.php
-require("./jasa.php");
+require_once("./jasa.php");
+require_once("./virtualaccount.php");
+require_once("./qris.php");
 
 use Rizqi_Albarik\marketplace\jasa;
+use Rizqi_Albarik\marketplace\virtualaccount;
+use Rizqi_Albarik\marketplace\qris;
 //object
 $produk = new jasa();
 //$produk->kode="PRD001";
@@ -23,4 +27,6 @@ echo"<br/>";
 echo "total harga setelah pajak: Rp. ".$produk->total();
 
 echo "<br/>";
-echo "metode pembayaran:". $produk->payment("virtual");
+//echo "metode pembayaran:". $produk->payment(new virtualaccount());
+//echo "<br/>";
+echo "metode pembayaran:". $produk->payment(new qris());
